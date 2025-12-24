@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ChessOverLay",
+  "version": "0.1.0",
+  "description": "Chess.com overlay scaffold.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "src/vendor/chess.js",
+        "src/arrow-renderer.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/page-bridge.js"
+      ],
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ]
+    }
+  ]
+}

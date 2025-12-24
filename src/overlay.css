@@ -1,0 +1,130 @@
+#chess-overlay-root {
+  position: absolute;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+#chess-overlay-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chess-overlay-toggle {
+  position: fixed;
+  right: 12px;
+  z-index: 2147483647;
+  padding: 4px 8px;
+  font: 12px/1 system-ui, sans-serif;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+
+#chess-overlay-toggle {
+  top: 12px;
+}
+
+#chess-overlay-arrows-toggle {
+  top: 44px;
+}
+
+#chess-overlay-squares-toggle {
+  top: 76px;
+}
+
+.chess-overlay-toggle[data-enabled="true"],
+.chess-overlay-subtoggle[data-enabled="true"] {
+  border-color: rgba(40, 120, 40, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(40, 120, 40, 0.2);
+}
+
+.chess-overlay-toggle:hover,
+.chess-overlay-subtoggle:hover {
+  opacity: 1;
+}
+
+.chess-overlay-toggle-group {
+  position: fixed;
+  top: 108px;
+  right: 12px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chess-overlay-subtoggle {
+  padding: 3px 8px;
+  font: 11px/1 system-ui, sans-serif;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.88;
+  transition: opacity 0.15s ease;
+}
+
+#chess-overlay-root[data-debug="true"] {
+  outline: 2px solid rgba(255, 80, 80, 0.6);
+}
+
+#chess-overlay-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  box-sizing: border-box;
+}
+
+#chess-overlay-badge {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  padding: 2px 6px;
+  font: 12px/1.2 system-ui, sans-serif;
+  background: rgba(255, 80, 80, 0.85);
+  color: #111;
+  border-radius: 4px;
+}
+
+#chess-overlay-grid .overlay-square {
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: transparent;
+}
+
+#chess-overlay-grid .overlay-square[data-attacked="enemy"] {
+  background: linear-gradient(
+    135deg,
+    rgba(220, 70, 70, 0.45) 0%,
+    rgba(220, 70, 70, 0.2) 55%,
+    rgba(220, 70, 70, 0.08) 100%
+  );
+}
+
+#chess-overlay-grid .overlay-square[data-attacked="friendly"] {
+  background: linear-gradient(
+    135deg,
+    rgba(60, 200, 120, 0.45) 0%,
+    rgba(60, 200, 120, 0.2) 55%,
+    rgba(60, 200, 120, 0.08) 100%
+  );
+}
+
+#chess-overlay-grid .overlay-square[data-attacked="both"] {
+  background: linear-gradient(
+    135deg,
+    rgba(80, 140, 255, 0.5) 0%,
+    rgba(80, 140, 255, 0.25) 55%,
+    rgba(80, 140, 255, 0.1) 100%
+  );
+}
